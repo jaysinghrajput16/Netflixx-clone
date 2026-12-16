@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Netflix — Sign In</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+
+    <!-- Shared styles (colors, typography, reset) -->
+    <link rel="stylesheet" href="css/common.css" />
+    <!-- Sign In page specific styles -->
+    <link rel="stylesheet" href="css/login.css" />
+  </head>
+  <body>
+    <div class="login-page-wrapper">
+      <!-- ========== TOP HEADER (NETFLIX LOGO) ========== -->
+      <header id="login-page-header">
+        <a href="signup.html" class="brand-logo" aria-label="Netflix Home">
+          <img src="images/netflix-logo.png" alt="NETFLIX" class="brand-logo-img" />
+        </a>
+      </header>
+
+      <!-- ========== CENTERED SIGN-IN FORM ========== -->
+      <main class="login-main-container">
+        <section class="login-card" aria-labelledby="login-heading">
+          <h1 id="login-heading" class="login-heading">Enter your info to sign in</h1>
+          <p class="login-subheading">Or get started with a new account.</p>
+
+          <form id="login-form" action="browse.html" method="get">
+            <div class="input-group">
+              <input
+                type="text"
+                id="email-input"
+                name="email"
+                class="login-input"
+                placeholder=" "
+                required
+                autocomplete="username"
+              />
+              <label for="email-input" class="input-label">
+                Email or mobile number
+              </label>
+            </div>
+
+            <button type="submit" class="continue-button">Continue</button>
+          </form>
+
+          <details class="get-help-details">
+            <summary class="get-help-summary">
+              <span>Get Help</span>
+              <svg class="get-help-chevron" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </summary>
+            <div class="get-help-links">
+              <a href="signup.html">Create a new account</a>
+              <a href="#login-heading">Forgot email or mobile number?</a>
+              <a href="#login-heading">Learn more about sign-in</a>
+            </div>
+          </details>
+
+          <p class="recaptcha-notice">
+            This page is protected by Google reCAPTCHA to ensure you're not a bot.
+          </p>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

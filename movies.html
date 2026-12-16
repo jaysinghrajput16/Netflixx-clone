@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Movies — Netflix</title>
+    <link rel="icon" type="image/svg+xml" href="images/favicon.svg" />
+
+    <link rel="stylesheet" href="css/common.css" />
+    <link rel="stylesheet" href="css/browse.css" />
+  </head>
+  <body>
+    <!-- ========== TOP NAVIGATION BAR ========== -->
+    <header id="main-navbar">
+      <div class="navbar-left">
+        <a href="browse.html" class="brand-logo" aria-label="Netflix Home">
+          <img src="images/netflix-logo.png" alt="NETFLIX" class="brand-logo-img" />
+        </a>
+
+        <nav aria-label="Primary Navigation">
+          <ul class="nav-links-list">
+            <li><a href="browse.html" class="nav-link">Home</a></li>
+            <li><a href="tv-shows.html" class="nav-link">TV Shows</a></li>
+            <li><a href="movies.html" class="nav-link active">Movies</a></li>
+            <li><a href="new-popular.html" class="nav-link">New &amp; Popular</a></li>
+            <li><a href="my-list.html" class="nav-link">My List</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div class="navbar-right">
+        <div class="nav-search-wrap" id="nav-search-wrap">
+          <button type="button" class="nav-icon-button" id="search-toggle-btn" aria-label="Search">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <circle cx="11" cy="11" r="7"></circle>
+              <line x1="20" y1="20" x2="16.65" y2="16.65"></line>
+            </svg>
+          </button>
+          <input type="search" id="nav-search-input" class="nav-search-input" placeholder="Titles, people, genres" aria-label="Search titles" />
+        </div>
+
+        <button type="button" class="nav-icon-button" aria-label="Notifications">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"></path>
+            <path d="M13.73 21a2 2 0 0 1-3.46 0"></path>
+          </svg>
+        </button>
+
+        <div class="profile-dropdown" tabindex="0">
+          <div class="profile-avatar" aria-hidden="true">S</div>
+          <span class="dropdown-caret" aria-hidden="true">&#9660;</span>
+
+          <div class="profile-menu" role="menu">
+            <a href="browse.html" class="profile-menu-item">Manage Profiles</a>
+            <a href="index.html" class="profile-menu-item">Account</a>
+            <a href="#browse-footer" class="profile-menu-item">Help Centre</a>
+            <div class="profile-menu-divider"></div>
+            <a href="index.html" class="profile-menu-item">Sign out of Netflix</a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ========== HERO BANNER (MOVIES) ========== -->
+    <main>
+      <section id="hero-banner" aria-labelledby="featured-title" style="background-image: linear-gradient(to right, rgba(20,20,20,0.92) 0%, rgba(20,20,20,0.45) 55%, rgba(20,20,20,0.2) 100%), url('images/trending-2.jpg');">
+        <div class="hero-content">
+          <div class="hero-series-badge">
+            <span class="hero-n-mark">N</span>
+            <span>FILM</span>
+          </div>
+
+          <h1 id="featured-title" class="hero-title">Drishyam: The Conclusion</h1>
+
+          <div class="hero-meta">
+            <span class="hero-match">97% Match</span>
+            <span>2026</span>
+            <span class="hero-age-badge">U/A 16+</span>
+            <span>2h 28m</span>
+          </div>
+
+          <p class="hero-description">
+            Vijay Salgaonkar faces his toughest investigation yet as buried secrets
+            resurface and threaten everything he has built to protect his family.
+          </p>
+
+          <div class="hero-actions">
+            <button type="button" class="play-button" onclick="openModal('Drishyam: The Conclusion', 'images/trending-2.jpg', '97% Match', 'U/A 16+', '2h 28m', 'Vijay Salgaonkar faces his toughest investigation yet as buried secrets resurface and threaten his family.')">
+              <span aria-hidden="true">&#9654;</span>
+              <span>Play</span>
+            </button>
+            <button type="button" class="info-button" onclick="openModal('Drishyam: The Conclusion', 'images/trending-2.jpg', '97% Match', 'U/A 16+', '2h 28m', 'Vijay Salgaonkar faces his toughest investigation yet as buried secrets resurface and threaten his family.')">
+              <span aria-hidden="true">&#9432;</span>
+              <span>More Info</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ========== MOVIE ROWS ========== -->
+      <div class="content-rows-container">
+        <section class="content-row" aria-label="Blockbuster Movies">
+          <h2 class="row-title">Blockbuster Movies</h2>
+          <div class="row-wrapper">
+            <button type="button" class="row-arrow-btn row-arrow-prev" aria-label="Scroll left" onclick="scrollRow(this, -1)">&#8249;</button>
+            <div class="row-posters">
+              <article class="movie-card" data-title="Drishyam: The Conclusion" onclick="openModal('Drishyam: The Conclusion', 'images/trending-2.jpg', '97% Match', 'U/A 16+', '2h 28m', 'Vijay Salgaonkar faces his toughest investigation yet as buried secrets resurface and threaten his family.')">
+                <img src="images/trending-2.jpg" alt="Drishyam: The Conclusion" class="poster-img" loading="lazy" />
+                <span class="poster-n-badge">N</span>
+                <div class="poster-bottom-label"><p class="poster-bottom-title">Drishyam: The Conclusion</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">Drishyam: The Conclusion</h3>
+                  <div class="overlay-meta"><span class="overlay-match">97% Match</span><span class="overlay-rating">16+</span><span>2h 28m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="Spider-Man: Brand New Day" onclick="openModal('Spider-Man: Brand New Day', 'images/trending-3.jpg', '96% Match', 'U/A 13+', '2h 22m', 'Swinging solo through a city that no longer knows his name, Peter Parker confronts a dangerous new syndicate.')">
+                <img src="images/trending-3.jpg" alt="Spider-Man: Brand New Day" class="poster-img" loading="lazy" />
+                <div class="poster-bottom-label"><p class="poster-bottom-title">Spider-Man: Brand New Day</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">Spider-Man: Brand New Day</h3>
+                  <div class="overlay-meta"><span class="overlay-match">96% Match</span><span class="overlay-rating">13+</span><span>2h 22m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="Golden Vault" onclick="openModal('Golden Vault', 'images/movie-adventure.jpg', '95% Match', 'U/A 16+', '2h 08m', 'An elite heist crew infiltrates an ancient subterranean vault protected by deadly laser grids.')">
+                <img src="images/movie-adventure.jpg" alt="Golden Vault" class="poster-img" loading="lazy" />
+                <span class="poster-n-badge">N</span>
+                <div class="poster-bottom-label"><p class="poster-bottom-title">Golden Vault</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">Golden Vault</h3>
+                  <div class="overlay-meta"><span class="overlay-match">95% Match</span><span class="overlay-rating">16+</span><span>2h 08m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="Ranabaali" onclick="openModal('Ranabaali', 'images/trending-7.jpg', '93% Match', 'U/A 16+', '2h 35m', 'A fearless warrior rises against an empire in this high-octane historical action spectacle.')">
+                <img src="images/trending-7.jpg" alt="Ranabaali" class="poster-img" loading="lazy" />
+                <div class="poster-bottom-label"><p class="poster-bottom-title">Ranabaali</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">Ranabaali</h3>
+                  <div class="overlay-meta"><span class="overlay-match">93% Match</span><span class="overlay-rating">16+</span><span>2h 35m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="Project Power" onclick="openModal('Project Power', 'images/poster-project-power.jpg', '95% Match', 'A 18+', '1h 53m', 'On the streets of New Orleans, word begins to spread about a mysterious new pill that unlocks superpowers unique to each user.')">
+                <img src="images/poster-project-power.jpg" alt="Project Power" class="poster-img" loading="lazy" />
+                <span class="poster-n-badge">N</span>
+                <div class="poster-bottom-label"><p class="poster-bottom-title">Project Power</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">Project Power</h3>
+                  <div class="overlay-meta"><span class="overlay-match">95% Match</span><span class="overlay-rating">18+</span><span>1h 53m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="Imperial Dreams" onclick="openModal('Imperial Dreams', 'images/poster-imperial-dreams.jpg', '93% Match', 'A 18+', '1h 27m', 'A 21-year-old reformed gangster’s devotion to his family and his future is put to the test when he is released from prison.')">
+                <img src="images/poster-imperial-dreams.jpg" alt="Imperial Dreams" class="poster-img" loading="lazy" />
+                <span class="poster-n-badge">N</span>
+                <div class="poster-bottom-label"><p class="poster-bottom-title">Imperial Dreams</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">Imperial Dreams</h3>
+                  <div class="overlay-meta"><span class="overlay-match">93% Match</span><span class="overlay-rating">18+</span><span>1h 27m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="One of Them Days" onclick="openModal('One of Them Days', 'images/poster-one-of-them-days.jpg', '94% Match', 'U/A 16+', '1h 37m', 'Best friends and roommates Dreux and Alyssa race against the clock to avoid eviction after discovering Alyssa’s boyfriend blew their rent money.')">
+                <img src="images/poster-one-of-them-days.jpg" alt="One of Them Days" class="poster-img" loading="lazy" />
+                <div class="poster-bottom-label"><p class="poster-bottom-title">One of Them Days</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">One of Them Days</h3>
+                  <div class="overlay-meta"><span class="overlay-match">94% Match</span><span class="overlay-rating">16+</span><span>1h 37m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="Prahaar" onclick="openModal('Prahaar', 'images/trending-10.jpg', '92% Match', 'A 18+', '2h 14m', 'An undercover task force launches a relentless midnight strike against an international arms cartel.')">
+                <img src="images/trending-10.jpg" alt="Prahaar" class="poster-img" loading="lazy" />
+                <span class="poster-n-badge">N</span>
+                <div class="poster-bottom-label"><p class="poster-bottom-title">Prahaar</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">Prahaar</h3>
+                  <div class="overlay-meta"><span class="overlay-match">92% Match</span><span class="overlay-rating">18+</span><span>2h 14m</span></div>
+                </div>
+              </article>
+            </div>
+            <button type="button" class="row-arrow-btn row-arrow-next" aria-label="Scroll right" onclick="scrollRow(this, 1)">&#8250;</button>
+          </div>
+        </section>
+
+        <section class="content-row" aria-label="Action & Adventure">
+          <h2 class="row-title">Action &amp; Adventure</h2>
+          <div class="row-wrapper">
+            <button type="button" class="row-arrow-btn row-arrow-prev" aria-label="Scroll left" onclick="scrollRow(this, -1)">&#8249;</button>
+            <div class="row-posters">
+              <article class="movie-card" data-title="Golden Vault" onclick="openModal('Golden Vault', 'images/movie-adventure.jpg', '95% Match', 'U/A 16+', '2h 08m', 'An elite heist crew infiltrates an ancient subterranean vault protected by deadly laser grids.')">
+                <img src="images/movie-adventure.jpg" alt="Golden Vault" class="poster-img" loading="lazy" />
+                <span class="poster-n-badge">N</span>
+                <div class="poster-bottom-label"><p class="poster-bottom-title">Golden Vault</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">Golden Vault</h3>
+                  <div class="overlay-meta"><span class="overlay-match">95% Match</span><span class="overlay-rating">16+</span><span>2h 08m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="Ranabaali" onclick="openModal('Ranabaali', 'images/trending-7.jpg', '93% Match', 'U/A 16+', '2h 35m', 'A fearless warrior rises against an empire in this high-octane historical action spectacle.')">
+                <img src="images/trending-7.jpg" alt="Ranabaali" class="poster-img" loading="lazy" />
+                <div class="poster-bottom-label"><p class="poster-bottom-title">Ranabaali</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">Ranabaali</h3>
+                  <div class="overlay-meta"><span class="overlay-match">93% Match</span><span class="overlay-rating">16+</span><span>2h 35m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="Spider-Man: Brand New Day" onclick="openModal('Spider-Man: Brand New Day', 'images/trending-3.jpg', '96% Match', 'U/A 13+', '2h 22m', 'Swinging solo through a city that no longer knows his name.')">
+                <img src="images/trending-3.jpg" alt="Spider-Man: Brand New Day" class="poster-img" loading="lazy" />
+                <div class="poster-bottom-label"><p class="poster-bottom-title">Spider-Man: Brand New Day</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">Spider-Man: Brand New Day</h3>
+                  <div class="overlay-meta"><span class="overlay-match">96% Match</span><span class="overlay-rating">13+</span><span>2h 22m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="Prahaar" onclick="openModal('Prahaar', 'images/trending-10.jpg', '92% Match', 'A 18+', '2h 14m', 'An undercover task force launches a relentless midnight strike.')">
+                <img src="images/trending-10.jpg" alt="Prahaar" class="poster-img" loading="lazy" />
+                <span class="poster-n-badge">N</span>
+                <div class="poster-bottom-label"><p class="poster-bottom-title">Prahaar</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">Prahaar</h3>
+                  <div class="overlay-meta"><span class="overlay-match">92% Match</span><span class="overlay-rating">18+</span><span>2h 14m</span></div>
+                </div>
+              </article>
+            </div>
+            <button type="button" class="row-arrow-btn row-arrow-next" aria-label="Scroll right" onclick="scrollRow(this, 1)">&#8250;</button>
+          </div>
+        </section>
+
+        <section class="content-row" aria-label="Horror &amp; Thrillers">
+          <h2 class="row-title">Horror &amp; Thrillers</h2>
+          <div class="row-wrapper">
+            <button type="button" class="row-arrow-btn row-arrow-prev" aria-label="Scroll left" onclick="scrollRow(this, -1)">&#8249;</button>
+            <div class="row-posters">
+              <article class="movie-card" data-title="Black Phone 2" onclick="openModal('Black Phone 2', 'images/poster-black-phone-2.jpg', '95% Match', 'A 18+', '1h 54m', 'As winter descends, a chilling new call echoes from beyond the grave.')">
+                <img src="images/poster-black-phone-2.jpg" alt="Black Phone 2" class="poster-img" loading="lazy" />
+                <div class="poster-bottom-label"><p class="poster-bottom-title">Black Phone 2</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">Black Phone 2</h3>
+                  <div class="overlay-meta"><span class="overlay-match">95% Match</span><span class="overlay-rating">18+</span><span>1h 54m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="Scream VI" onclick="openModal('Scream VI', 'images/poster-scream-vi.jpg', '94% Match', 'A 18+', '2h 02m', 'The survivors of the Woodsboro killings leave behind their hometown to start a fresh chapter in New York City.')">
+                <img src="images/poster-scream-vi.jpg" alt="Scream VI" class="poster-img" loading="lazy" />
+                <div class="poster-bottom-label"><p class="poster-bottom-title">Scream VI</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">Scream VI</h3>
+                  <div class="overlay-meta"><span class="overlay-match">94% Match</span><span class="overlay-rating">18+</span><span>2h 02m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="Insidious: Out of the Further" onclick="openModal('Insidious: Out of the Further', 'images/poster-insidious.jpg', '92% Match', 'A 18+', '1h 47m', 'A terrifying journey into the darkest corners of the Further unleashes an ancient entity.')">
+                <img src="images/poster-insidious.jpg" alt="Insidious: Out of the Further" class="poster-img" loading="lazy" />
+                <div class="poster-bottom-label"><p class="poster-bottom-title">Insidious: Out of the Further</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">Insidious</h3>
+                  <div class="overlay-meta"><span class="overlay-match">92% Match</span><span class="overlay-rating">18+</span><span>1h 47m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="I Know What You Did Last Summer" onclick="openModal('I Know What You Did Last Summer', 'images/poster-ikwydls.jpg', '91% Match', 'A 18+', '1h 51m', 'When five friends inadvertently cause a deadly car accident, they cover up their involvement — until a stalker begins hunting them.')">
+                <img src="images/poster-ikwydls.jpg" alt="I Know What You Did Last Summer" class="poster-img" loading="lazy" />
+                <div class="poster-bottom-label"><p class="poster-bottom-title">I Know What You Did Last Summer</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">Last Summer</h3>
+                  <div class="overlay-meta"><span class="overlay-match">91% Match</span><span class="overlay-rating">18+</span><span>1h 51m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="The Conference" onclick="openModal('The Conference', 'images/poster-the-conference.jpg', '92% Match', 'A 18+', '1h 40m', 'A team-building retreat for municipal employees turns into a nightmare when accusations of corruption and a masked killer surface.')">
+                <img src="images/poster-the-conference.jpg" alt="The Conference" class="poster-img" loading="lazy" />
+                <span class="poster-n-badge">N</span>
+                <div class="poster-bottom-label"><p class="poster-bottom-title">The Conference</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">The Conference</h3>
+                  <div class="overlay-meta"><span class="overlay-match">92% Match</span><span class="overlay-rating">18+</span><span>1h 40m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="Smile 2" onclick="openModal('Smile 2', 'images/poster-smile-2.jpg', '95% Match', 'A 18+', '2h 07m', 'About to embark on a new world tour, global pop sensation Skye Riley begins experiencing increasingly terrifying and inexplicable events.')">
+                <img src="images/poster-smile-2.jpg" alt="Smile 2" class="poster-img" loading="lazy" />
+                <div class="poster-bottom-label"><p class="poster-bottom-title">Smile 2</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">Smile 2</h3>
+                  <div class="overlay-meta"><span class="overlay-match">95% Match</span><span class="overlay-rating">18+</span><span>2h 07m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="The Conjuring" onclick="openModal('The Conjuring', 'images/poster-the-conjuring.jpg', '97% Match', 'A 18+', '1h 52m', 'Paranormal investigators Ed and Lorraine Warren work to help a family terrorized by a dark presence in their farmhouse.')">
+                <img src="images/poster-the-conjuring.jpg" alt="The Conjuring" class="poster-img" loading="lazy" />
+                <div class="poster-bottom-label"><p class="poster-bottom-title">The Conjuring</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">The Conjuring</h3>
+                  <div class="overlay-meta"><span class="overlay-match">97% Match</span><span class="overlay-rating">18+</span><span>1h 52m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="The Dark and the Wicked" onclick="openModal('The Dark and the Wicked', 'images/poster-dark-and-wicked.jpg', '93% Match', 'A 18+', '1h 35m', 'On a secluded farm in a nondescript rural town, a man is slowly dying — and something sinister is waiting.')">
+                <img src="images/poster-dark-and-wicked.jpg" alt="The Dark and the Wicked" class="poster-img" loading="lazy" />
+                <div class="poster-bottom-label"><p class="poster-bottom-title">The Dark and the Wicked</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">The Dark and the Wicked</h3>
+                  <div class="overlay-meta"><span class="overlay-match">93% Match</span><span class="overlay-rating">18+</span><span>1h 35m</span></div>
+                </div>
+              </article>
+
+              <article class="movie-card" data-title="Bird Box" onclick="openModal('Bird Box', 'images/poster-bird-box.jpg', '96% Match', 'A 18+', '2h 04m', 'Five years after an ominous unseen presence drives most of society to suicide, a mother and her two children make a desperate bid to reach safety.')">
+                <img src="images/poster-bird-box.jpg" alt="Bird Box" class="poster-img" loading="lazy" />
+                <span class="poster-n-badge">N</span>
+                <div class="poster-bottom-label"><p class="poster-bottom-title">Bird Box</p></div>
+                <div class="movie-card-overlay">
+                  <h3 class="overlay-title">Bird Box</h3>
+                  <div class="overlay-meta"><span class="overlay-match">96% Match</span><span class="overlay-rating">18+</span><span>2h 04m</span></div>
+                </div>
+              </article>
+            </div>
+            <button type="button" class="row-arrow-btn row-arrow-next" aria-label="Scroll right" onclick="scrollRow(this, 1)">&#8250;</button>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- ========== DETAIL MODAL ========== -->
+    <div id="netflix-modal-backdrop" class="netflix-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="netflix-modal">
+        <button type="button" class="modal-close-btn" aria-label="Close" onclick="closeModal()">&times;</button>
+        <div class="modal-hero-wrap">
+          <img id="modal-hero-img" src="images/trending-2.jpg" alt="" class="modal-hero-img" />
+          <div class="modal-hero-fade"></div>
+          <div class="modal-hero-title-wrap">
+            <h2 id="modal-title" class="modal-title">Drishyam: The Conclusion</h2>
+            <button type="button" class="play-button" onclick="closeModal()">
+              <span aria-hidden="true">&#9654;</span>
+              <span>Play Now</span>
+            </button>
+          </div>
+        </div>
+        <div class="modal-body">
+          <div class="modal-meta">
+            <span id="modal-match" class="hero-match">97% Match</span>
+            <span id="modal-rating" class="hero-age-badge">U/A 16+</span>
+            <span id="modal-duration">2h 28m</span>
+          </div>
+          <p id="modal-desc" class="modal-desc"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- ========== FOOTER ========== -->
+    <footer id="browse-footer">
+      <div class="social-links-row">
+        <a href="#browse-footer" class="social-link">Facebook</a>
+        <a href="#browse-footer" class="social-link">Instagram</a>
+        <a href="#browse-footer" class="social-link">Twitter</a>
+        <a href="#browse-footer" class="social-link">YouTube</a>
+      </div>
+
+      <ul class="footer-links-grid">
+        <li><a href="#browse-footer" class="footer-link">Audio Description</a></li>
+        <li><a href="#browse-footer" class="footer-link">Help Centre</a></li>
+        <li><a href="#browse-footer" class="footer-link">Gift Cards</a></li>
+        <li><a href="#browse-footer" class="footer-link">Media Centre</a></li>
+        <li><a href="#browse-footer" class="footer-link">Investor Relations</a></li>
+        <li><a href="#browse-footer" class="footer-link">Jobs</a></li>
+        <li><a href="#browse-footer" class="footer-link">Terms of Use</a></li>
+        <li><a href="#browse-footer" class="footer-link">Privacy</a></li>
+        <li><a href="#browse-footer" class="footer-link">Legal Notices</a></li>
+        <li><a href="#browse-footer" class="footer-link">Cookie Preferences</a></li>
+        <li><a href="#browse-footer" class="footer-link">Corporate Information</a></li>
+        <li><a href="#browse-footer" class="footer-link">Contact Us</a></li>
+      </ul>
+
+      <button type="button" class="service-code-button">Service Code</button>
+      <p class="copyright-text">&copy; 2026 Netflix Clone</p>
+    </footer>
+
+    <script>
+      const navbar = document.getElementById("main-navbar");
+      window.addEventListener("scroll", () => {
+        navbar.classList.toggle("scrolled", window.scrollY > 40);
+      });
+
+      function scrollRow(btn, direction) {
+        const track = btn.parentElement.querySelector(".row-posters");
+        if (track) track.scrollBy({ left: direction * 560, behavior: "smooth" });
+      }
+
+      const searchWrap = document.getElementById("nav-search-wrap");
+      const searchBtn = document.getElementById("search-toggle-btn");
+      const searchInput = document.getElementById("nav-search-input");
+
+      searchBtn.addEventListener("click", () => {
+        searchWrap.classList.toggle("open");
+        if (searchWrap.classList.contains("open")) {
+          searchInput.focus();
+        } else {
+          searchInput.value = "";
+          filterCards("");
+        }
+      });
+
+      searchInput.addEventListener("input", (e) => {
+        filterCards(e.target.value.trim().toLowerCase());
+      });
+
+      document.addEventListener("click", (e) => {
+        if (searchWrap.classList.contains("open") && !searchWrap.contains(e.target)) {
+          searchWrap.classList.remove("open");
+        }
+      });
+
+      function filterCards(query) {
+        document.querySelectorAll(".movie-card").forEach((card) => {
+          const title = (card.dataset.title || "").toLowerCase();
+          card.style.display = !query || title.includes(query) ? "" : "none";
+        });
+      }
+
+      const modalBackdrop = document.getElementById("netflix-modal-backdrop");
+      function openModal(title, imgSrc, match, rating, duration, desc) {
+        document.getElementById("modal-title").textContent = title;
+        document.getElementById("modal-hero-img").src = imgSrc;
+        document.getElementById("modal-hero-img").alt = title;
+        document.getElementById("modal-match").textContent = match;
+        document.getElementById("modal-rating").textContent = rating;
+        document.getElementById("modal-duration").textContent = duration;
+        document.getElementById("modal-desc").textContent = desc;
+        modalBackdrop.classList.add("open");
+      }
+
+      function closeModal() {
+        modalBackdrop.classList.remove("open");
+      }
+
+      modalBackdrop.addEventListener("click", (e) => {
+        if (e.target === modalBackdrop) closeModal();
+      });
+
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") closeModal();
+      });
+    </script>
+  </body>
+</html>

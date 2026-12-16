@@ -1,0 +1,217 @@
+/* ==========================================================================
+   LOGIN / SIGN IN PAGE STYLES (index.html)
+   Matches Netflix's dark crimson-to-black "Enter your info to sign in" screen
+   ========================================================================== */
+
+.login-page-wrapper {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background:
+    radial-gradient(ellipse at 50% 0%, rgba(120, 14, 24, 0.35) 0%, transparent 60%),
+    linear-gradient(to bottom, #240509 0%, #31070d 22%, #180306 58%, #000000 100%);
+  background-color: #000000;
+}
+
+/* ==========================================================================
+   TOP HEADER (NETFLIX LOGO + SUBTLE BOTTOM BORDER)
+   ========================================================================== */
+
+#login-page-header {
+  width: 100%;
+  padding: 22px 10%;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+#login-page-header .brand-logo-img {
+  height: 36px;
+}
+
+/* ==========================================================================
+   CENTERED SIGN-IN CONTAINER
+   ========================================================================== */
+
+.login-main-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 56px 24px 80px;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 400px;
+}
+
+.login-heading {
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #ffffff;
+  margin-bottom: 10px;
+}
+
+.login-subheading {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 24px;
+}
+
+/* ==========================================================================
+   FORM INPUT WITH FLOATING LABEL
+   ========================================================================== */
+
+.input-group {
+  position: relative;
+  margin-bottom: 16px;
+}
+
+.login-input {
+  width: 100%;
+  height: 56px;
+  padding: 20px 16px 6px;
+  font-size: 1rem;
+  color: #ffffff;
+  background-color: rgba(22, 22, 22, 0.72);
+  border: 1px solid rgba(150, 150, 150, 0.6);
+  border-radius: 4px;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.login-input:focus {
+  border-color: #ffffff;
+  background-color: rgba(22, 22, 22, 0.9);
+}
+
+/* Override browser autofill's white/light-blue background */
+.login-input:-webkit-autofill,
+.login-input:-webkit-autofill:hover,
+.login-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #161616 inset;
+  -webkit-text-fill-color: #ffffff;
+  caret-color: #ffffff;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.input-label {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+  transition: top 0.16s ease, font-size 0.16s ease, color 0.16s ease;
+}
+
+.login-input:focus + .input-label,
+.login-input:not(:placeholder-shown) + .input-label {
+  top: 13px;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+/* ==========================================================================
+   PRIMARY CONTINUE BUTTON
+   ========================================================================== */
+
+.continue-button {
+  width: 100%;
+  height: 48px;
+  background-color: var(--netflix-red);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.continue-button:hover {
+  background-color: var(--netflix-red-hover);
+}
+
+/* ==========================================================================
+   GET HELP DROPDOWN & RECAPTCHA NOTICE
+   ========================================================================== */
+
+.get-help-details {
+  margin-top: 32px;
+}
+
+.get-help-summary {
+  list-style: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #ffffff;
+  cursor: pointer;
+  user-select: none;
+}
+
+.get-help-summary::-webkit-details-marker {
+  display: none;
+}
+
+.get-help-summary:hover {
+  text-decoration: underline;
+}
+
+.get-help-chevron {
+  transition: transform 0.2s ease;
+}
+
+.get-help-details[open] .get-help-chevron {
+  transform: rotate(180deg);
+}
+
+.get-help-links {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.get-help-links a {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.75);
+  text-decoration: underline;
+}
+
+.get-help-links a:hover {
+  color: #ffffff;
+}
+
+.recaptcha-notice {
+  margin-top: 22px;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.52);
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS
+   ========================================================================== */
+
+@media (max-width: 600px) {
+  #login-page-header {
+    padding: 18px 20px;
+  }
+
+  #login-page-header .brand-logo-img {
+    height: 28px;
+  }
+
+  .login-main-container {
+    padding: 36px 20px 60px;
+  }
+
+  .login-heading {
+    font-size: 1.65rem;
+  }
+}

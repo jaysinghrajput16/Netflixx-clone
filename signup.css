@@ -1,0 +1,697 @@
+/* ==========================================================================
+   SIGNUP / LANDING PAGE STYLES (signup.html)
+   Matches Netflix India's dark cinematic signup & landing layout
+   ========================================================================== */
+
+body.signup-body {
+  background-color: #000000;
+  color: #ffffff;
+  overflow-x: hidden;
+}
+
+.signup-container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+/* ==========================================================================
+   HERO SECTION WITH TILTED POSTER COLLAGE & CURVED HORIZON
+   ========================================================================== */
+
+.signup-hero {
+  position: relative;
+  min-height: max(108vh, 840px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  background: #000000 url("../images/hero-bg.jpg") center / cover no-repeat;
+}
+
+/* Dark radial + vertical vignette over collage */
+.hero-vignette {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0.84) 80%),
+    linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0.82) 0%,
+      rgba(0, 0, 0, 0.3) 45%,
+      rgba(0, 0, 0, 0.58) 100%
+    );
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* ==========================================================================
+   TOP NAVBAR
+   ========================================================================== */
+
+.signup-header {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 24px 48px;
+}
+
+.signup-header .brand-logo-img {
+  height: 40px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.language-select-wrap {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  background-color: rgba(15, 15, 15, 0.78);
+  border: 1px solid rgba(255, 255, 255, 0.38);
+  border-radius: 4px;
+  padding: 0 10px;
+  height: 34px;
+  color: #ffffff;
+}
+
+.language-icon {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 6px;
+  color: #ffffff;
+  pointer-events: none;
+}
+
+.language-select {
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding-right: 18px;
+  cursor: pointer;
+  outline: none;
+}
+
+.language-select option {
+  background-color: #141414;
+  color: #ffffff;
+}
+
+.language-caret {
+  position: absolute;
+  right: 10px;
+  font-size: 0.65rem;
+  pointer-events: none;
+  color: #ffffff;
+}
+
+.header-signin-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 16px;
+  background-color: var(--netflix-red);
+  color: #ffffff;
+  font-size: 0.88rem;
+  font-weight: 600;
+  border-radius: 4px;
+  transition: background-color 0.2s ease;
+}
+
+.header-signin-btn:hover {
+  background-color: var(--netflix-red-hover);
+}
+
+/* ==========================================================================
+   HERO CENTER CONTENT & EMAIL CTA
+   ========================================================================== */
+
+.hero-center-content {
+  position: relative;
+  z-index: 3;
+  max-width: 680px;
+  margin: 0 auto;
+  padding: 120px 24px 160px;
+  text-align: center;
+}
+
+.hero-main-title {
+  font-size: clamp(2.15rem, 4.6vw, 3.5rem);
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  color: #ffffff;
+}
+
+.hero-price-subtitle {
+  font-size: clamp(1.05rem, 2vw, 1.28rem);
+  font-weight: 600;
+  color: #ffffff;
+  margin-bottom: 24px;
+}
+
+.cta-prompt-text {
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.92);
+  margin-bottom: 16px;
+}
+
+.email-cta-form {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 8px;
+  max-width: 580px;
+  margin: 0 auto;
+}
+
+.cta-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+}
+
+.cta-email-input {
+  width: 100%;
+  height: 56px;
+  padding: 20px 16px 6px;
+  background-color: rgba(22, 22, 22, 0.72);
+  border: 1px solid rgba(150, 150, 150, 0.65);
+  border-radius: 4px;
+  color: #ffffff;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.cta-email-input:focus {
+  border-color: #ffffff;
+  background-color: rgba(22, 22, 22, 0.9);
+}
+
+/* Override browser autofill's white/light-blue background */
+.cta-email-input:-webkit-autofill,
+.cta-email-input:-webkit-autofill:hover,
+.cta-email-input:-webkit-autofill:focus {
+  -webkit-box-shadow: 0 0 0 1000px #161616 inset;
+  -webkit-text-fill-color: #ffffff;
+  caret-color: #ffffff;
+  transition: background-color 5000s ease-in-out 0s;
+}
+
+.cta-input-label {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1rem;
+  color: rgba(255, 255, 255, 0.7);
+  pointer-events: none;
+  transition: top 0.16s ease, font-size 0.16s ease;
+}
+
+.cta-email-input:focus + .cta-input-label,
+.cta-email-input:not(:placeholder-shown) + .cta-input-label {
+  top: 13px;
+  font-size: 0.72rem;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.get-started-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  height: 56px;
+  padding: 0 26px;
+  background-color: var(--netflix-red);
+  color: #ffffff;
+  font-size: 1.35rem;
+  font-weight: 600;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.2s ease;
+}
+
+.get-started-btn:hover {
+  background-color: var(--netflix-red-hover);
+}
+
+/* ==========================================================================
+   CURVED RED-PINK ARCH HORIZON DIVIDER
+   ========================================================================== */
+
+.hero-curve-wrapper {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+  height: 85px;
+  overflow: hidden;
+  margin-top: -24px;
+}
+
+.hero-curve-arch {
+  position: absolute;
+  top: 10px;
+  left: -60%;
+  width: 220%;
+  height: 260px;
+  border-top-left-radius: 50% 100%;
+  border-top-right-radius: 50% 100%;
+  background:
+    radial-gradient(50% 500% at 50% -420%, rgba(64, 97, 231, 0.42) 80%, rgba(0, 0, 0, 0.1) 100%),
+    #000000;
+}
+
+/* Glowing crimson-magenta arch border */
+.hero-curve-arch::before {
+  content: "";
+  position: absolute;
+  inset: -4px 0 0 0;
+  border-top-left-radius: 50% 100%;
+  border-top-right-radius: 50% 100%;
+  background: linear-gradient(
+    to right,
+    rgba(33, 13, 22, 1) 16%,
+    rgba(184, 40, 105, 1) 40%,
+    rgba(229, 9, 20, 1) 50%,
+    rgba(184, 40, 105, 1) 60%,
+    rgba(33, 13, 22, 1) 84%
+  );
+  z-index: -1;
+}
+
+/* ==========================================================================
+   SHARED SECTION TITLES
+   ========================================================================== */
+
+.signup-section {
+  padding: 28px 0 42px;
+  background-color: #000000;
+}
+
+.section-heading {
+  font-size: 1.55rem;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 20px;
+}
+
+/* ==========================================================================
+   TRENDING NOW (TOP 10 CAROUSEL)
+   ========================================================================== */
+
+.trending-carousel-wrap {
+  position: relative;
+}
+
+.trending-track {
+  display: flex;
+  gap: 22px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  padding: 10px 14px 16px 20px;
+  scrollbar-width: none;
+}
+
+.trending-track::-webkit-scrollbar {
+  display: none;
+}
+
+.trending-card {
+  position: relative;
+  flex: 0 0 185px;
+  height: 258px;
+  border-radius: 8px;
+  transition: transform 0.25s ease;
+  cursor: pointer;
+}
+
+.trending-card:hover {
+  transform: scale(1.04);
+}
+
+.trending-poster {
+  width: 100%;
+  height: 100%;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.65);
+  background-color: #141414;
+}
+
+.trending-poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.trending-poster-badge {
+  align-self: flex-start;
+  font-size: 1.05rem;
+  font-weight: 900;
+  color: #e50914;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.8);
+}
+
+.trending-poster-info {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.trending-poster-title {
+  font-size: 1.15rem;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  color: #ffffff;
+  text-shadow: 0 3px 10px rgba(0, 0, 0, 0.95);
+}
+
+.trending-poster-sub {
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  margin-top: 4px;
+}
+
+/* Outlined Top 10 Rank Number */
+.trending-rank {
+  position: absolute;
+  left: -18px;
+  bottom: 4px;
+  font-size: 5.8rem;
+  font-weight: 900;
+  line-height: 0.85;
+  letter-spacing: -6px;
+  color: #000000;
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.9);
+  text-shadow: 0 6px 18px rgba(0, 0, 0, 0.9);
+  pointer-events: none;
+  user-select: none;
+  z-index: 2;
+}
+
+/* Poster themes */
+.poster-1 { background: linear-gradient(160deg, #324a5e 0%, #101923 65%, #070a0e 100%); }
+.poster-2 { background: linear-gradient(160deg, #1b4d5c 0%, #0d232b 65%, #050d10 100%); }
+.poster-3 { background: linear-gradient(160deg, #8b1e24 0%, #2a1324 65%, #080509 100%); }
+.poster-4 { background: linear-gradient(160deg, #4b5563 0%, #1f2937 65%, #0b0f14 100%); }
+.poster-5 { background: linear-gradient(160deg, #6d2834 0%, #2e1218 65%, #110608 100%); }
+.poster-6 { background: linear-gradient(160deg, #b83b68 0%, #4d1931 65%, #16070e 100%); }
+.poster-7 { background: linear-gradient(160deg, #754e28 0%, #2e1d0d 65%, #0d0804 100%); }
+.poster-8 { background: linear-gradient(160deg, #3d5a73 0%, #172736 65%, #091017 100%); }
+.poster-9 { background: linear-gradient(160deg, #6c4620 0%, #2b1a09 65%, #0c0703 100%); }
+.poster-10 { background: linear-gradient(160deg, #3a2d24 0%, #17110d 65%, #060504 100%); }
+
+/* Carousel Nav Buttons */
+.carousel-arrow-btn {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 26px;
+  height: 112px;
+  border-radius: 8px;
+  background-color: rgba(255, 255, 255, 0.12);
+  border: none;
+  color: #ffffff;
+  font-size: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 4;
+  transition: background-color 0.2s ease;
+}
+
+.carousel-arrow-btn:hover {
+  background-color: rgba(255, 255, 255, 0.24);
+}
+
+.carousel-prev {
+  left: -6px;
+}
+
+.carousel-next {
+  right: -6px;
+}
+
+/* ==========================================================================
+   MORE REASONS TO JOIN (4 GRADIENT CARDS)
+   ========================================================================== */
+
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.reason-card {
+  position: relative;
+  min-height: 275px;
+  padding: 24px 20px 84px;
+  border-radius: 16px;
+  background: linear-gradient(149deg, #192247 0%, #210e17 96.86%);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.reason-title {
+  font-size: 1.38rem;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #ffffff;
+}
+
+.reason-desc {
+  font-size: 0.96rem;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.reason-icon {
+  position: absolute;
+  right: 18px;
+  bottom: 18px;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ==========================================================================
+   FREQUENTLY ASKED QUESTIONS (ACCORDION)
+   ========================================================================== */
+
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.faq-item {
+  background-color: #2d2d2d;
+  transition: background-color 0.2s ease;
+}
+
+.faq-question {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 24px 26px;
+  font-size: 1.45rem;
+  font-weight: 400;
+  color: #ffffff;
+  cursor: pointer;
+  user-select: none;
+  transition: background-color 0.2s ease;
+}
+
+.faq-question::-webkit-details-marker {
+  display: none;
+}
+
+.faq-question:hover {
+  background-color: #414141;
+}
+
+.faq-plus-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  flex-shrink: 0;
+  color: #ffffff;
+  transition: transform 0.25s cubic-bezier(0.32, 0.94, 0.6, 1);
+}
+
+.faq-plus-icon svg {
+  width: 32px;
+  height: 32px;
+  display: block;
+}
+
+.faq-item[open] .faq-plus-icon {
+  transform: rotate(45deg);
+}
+
+.faq-answer {
+  padding: 22px 26px 26px;
+  border-top: 2px solid #000000;
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.faq-answer p + p {
+  margin-top: 14px;
+}
+
+/* ==========================================================================
+   BOTTOM CTA & FOOTER
+   ========================================================================== */
+
+.bottom-cta-section {
+  padding: 36px 24px 48px;
+  text-align: center;
+  background-color: #000000;
+}
+
+.bottom-cta-section .email-cta-form {
+  max-width: 760px;
+}
+
+.signup-footer {
+  padding: 24px 0 64px;
+  background-color: #000000;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.signup-footer .footer-contact-text {
+  font-size: 0.98rem;
+  color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 12px;
+}
+
+.signup-footer .footer-contact-text a {
+  text-decoration: underline;
+}
+
+.signup-footer .footer-links-grid {
+  margin-top: 24px;
+  margin-bottom: 36px;
+  gap: 14px 20px;
+}
+
+.signup-footer .footer-link {
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.7);
+  text-decoration: underline;
+}
+
+.signup-footer .footer-link:hover {
+  color: #ffffff;
+}
+
+.footer-country-name {
+  margin-top: 24px;
+  font-size: 0.9rem;
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.footer-recaptcha-note {
+  margin-top: 24px;
+  font-size: 0.8rem;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.footer-recaptcha-note a {
+  color: #448ef7;
+  text-decoration: underline;
+}
+
+/* ==========================================================================
+   RESPONSIVE BREAKPOINTS
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .reasons-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .reason-card {
+    min-height: 210px;
+  }
+}
+
+@media (max-width: 768px) {
+  .signup-header {
+    padding: 20px 24px;
+  }
+
+  .signup-header .brand-logo-img {
+    height: 28px;
+  }
+
+  .signup-container {
+    padding: 0 24px;
+  }
+
+  .email-cta-form {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .cta-input-wrap {
+    width: 100%;
+  }
+
+  .get-started-btn {
+    height: 48px;
+    font-size: 1.1rem;
+    padding: 0 22px;
+  }
+
+  .reasons-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .reason-card {
+    min-height: 170px;
+  }
+
+  .faq-question {
+    font-size: 1.15rem;
+    padding: 20px;
+  }
+
+  .faq-answer {
+    font-size: 1.05rem;
+  }
+}

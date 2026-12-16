@@ -1,0 +1,960 @@
+/* ==========================================================================
+   BROWSE PAGE STYLES (browse.html — After-Login Netflix Interface)
+   ========================================================================== */
+
+/* ==========================================================================
+   TOP NAVIGATION BAR
+   ========================================================================== */
+
+#main-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 68px;
+  padding: 0 4%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  /* Top-to-bottom dark gradient so text stays readable over the hero banner */
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.9) 0%,
+    rgba(0, 0, 0, 0.55) 62%,
+    transparent 100%
+  );
+  transition: background-color 0.35s ease, box-shadow 0.35s ease;
+  z-index: 100;
+}
+
+#main-navbar.scrolled {
+  background-color: rgba(20, 20, 20, 0.96);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.55);
+}
+
+.navbar-left {
+  display: flex;
+  align-items: center;
+  gap: 36px;
+}
+
+#main-navbar .brand-logo {
+  font-size: 1.85rem;
+}
+
+.nav-links-list {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-link {
+  font-size: 0.9rem;
+  color: #e5e5e5;
+  transition: color 0.2s ease;
+}
+
+.nav-link:hover {
+  color: var(--text-secondary);
+}
+
+.nav-link.active {
+  position: relative;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.nav-link.active::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 2px;
+  background-color: var(--netflix-red);
+  border-radius: 2px;
+}
+
+/* Right side icons & profile dropdown */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.nav-icon-button {
+  background: transparent;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 4px;
+  transition: opacity 0.2s ease;
+}
+
+.nav-icon-button:hover {
+  opacity: 0.75;
+}
+
+.nav-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.nav-search-input {
+  width: 0;
+  opacity: 0;
+  padding: 5px 0;
+  border: 1px solid transparent;
+  background: rgba(0, 0, 0, 0.85);
+  color: var(--text-primary);
+  font-size: 0.85rem;
+  border-radius: 3px;
+  transition: width 0.25s ease, opacity 0.25s ease, padding 0.25s ease;
+  pointer-events: none;
+}
+
+.nav-search-wrap.open .nav-search-input {
+  width: 200px;
+  opacity: 1;
+  padding: 5px 10px;
+  border-color: rgba(255, 255, 255, 0.65);
+  pointer-events: auto;
+}
+
+/* Profile Avatar & Pure-CSS Hover Dropdown */
+.profile-dropdown {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  padding: 6px 0;
+}
+
+.profile-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #e50914 0%, #b20710 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: var(--text-primary);
+}
+
+.dropdown-caret {
+  font-size: 0.65rem;
+  transition: transform 0.2s ease;
+}
+
+.profile-dropdown:hover .dropdown-caret {
+  transform: rotate(180deg);
+}
+
+.profile-menu {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  width: 190px;
+  background-color: rgba(0, 0, 0, 0.92);
+  border: 1px solid var(--border-subtle);
+  border-radius: 4px;
+  padding: 8px 0;
+  /* Hidden by default; revealed on hover or keyboard focus */
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(6px);
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
+}
+
+.profile-dropdown:hover .profile-menu,
+.profile-dropdown:focus-within .profile-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
+.profile-menu-item {
+  display: block;
+  padding: 9px 16px;
+  font-size: 0.85rem;
+  color: #e5e5e5;
+}
+
+.profile-menu-item:hover {
+  background-color: rgba(255, 255, 255, 0.1);
+  text-decoration: underline;
+}
+
+.profile-menu-divider {
+  height: 1px;
+  background-color: var(--border-subtle);
+  margin: 6px 0;
+}
+
+/* ==========================================================================
+   HERO / BILLBOARD BANNER
+   ========================================================================== */
+
+#hero-banner {
+  position: relative;
+  height: 85vh;
+  min-height: 560px;
+  max-height: 820px;
+  display: flex;
+  align-items: center;
+  padding: 0 4%;
+  background:
+    url("../images/hero-bg.jpg") center 22% / cover no-repeat,
+    linear-gradient(120deg, #0c0d14 0%, #1b1120 48%, #0d1b2a 100%);
+  background-position: center 22%;
+  background-size: cover;
+  overflow: hidden;
+}
+
+/* Left-to-right and bottom-to-top dark fade into page background (#141414) */
+#hero-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(
+      to right,
+      rgba(20, 20, 20, 0.95) 0%,
+      rgba(20, 20, 20, 0.72) 38%,
+      rgba(20, 20, 20, 0.22) 72%,
+      transparent 100%
+    ),
+    linear-gradient(
+      to top,
+      var(--bg-dark) 0%,
+      rgba(20, 20, 20, 0.65) 18%,
+      transparent 44%
+    );
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 600px;
+  margin-top: 32px;
+}
+
+.hero-series-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--text-secondary);
+  margin-bottom: 10px;
+}
+
+.hero-n-mark {
+  color: var(--netflix-red);
+  font-size: 1.3rem;
+  font-weight: 900;
+  letter-spacing: 0;
+}
+
+.hero-title {
+  font-size: clamp(2.6rem, 5.2vw, 4.25rem);
+  font-weight: 900;
+  line-height: 1.03;
+  letter-spacing: -0.02em;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+  text-shadow: 0 4px 20px rgba(0, 0, 0, 0.85);
+}
+
+.hero-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  margin-bottom: 14px;
+}
+
+.hero-match {
+  color: #46d369;
+  font-weight: 700;
+}
+
+.hero-age-badge {
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  padding: 1px 6px;
+  font-size: 0.78rem;
+}
+
+.hero-description {
+  font-size: 1.05rem;
+  color: #e5e5e5;
+  line-height: 1.45;
+  margin-bottom: 24px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.7);
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.hero-dots {
+  position: absolute;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 4;
+}
+
+.hero-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.35);
+}
+
+.hero-dot.active {
+  width: 8px;
+  height: 8px;
+  background-color: var(--netflix-red);
+}
+
+.play-button,
+.info-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 26px;
+  font-size: 1.05rem;
+  font-weight: 700;
+  border-radius: 4px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.play-button {
+  background-color: var(--text-primary);
+  color: #000000;
+}
+
+.play-button:hover {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+.info-button {
+  background-color: rgba(109, 109, 110, 0.68);
+  backdrop-filter: blur(6px);
+  color: var(--text-primary);
+}
+
+.info-button:hover {
+  background-color: rgba(109, 109, 110, 0.45);
+}
+
+/* ==========================================================================
+   MOVIE & SHOW ROWS
+   ========================================================================== */
+
+.content-rows-container {
+  position: relative;
+  z-index: 3;
+  /* Pull the first row slightly up over the hero bottom fade */
+  margin-top: -86px;
+  padding-bottom: 48px;
+}
+
+.content-row {
+  margin-bottom: 38px;
+  padding-left: 4%;
+}
+
+.row-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  padding-right: 4%;
+  margin-bottom: 10px;
+}
+
+.row-title {
+  font-size: 1.38rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #e5e5e5;
+  margin-bottom: 10px;
+  transition: color 0.2s ease;
+}
+
+.row-header .row-title {
+  margin-bottom: 0;
+}
+
+.row-see-all {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  transition: color 0.2s ease;
+}
+
+.row-see-all:hover {
+  color: #ffffff;
+}
+
+.content-row:hover .row-title {
+  color: #ffffff;
+}
+
+/* Horizontally scrollable poster track */
+.row-posters {
+  display: flex;
+  gap: 10px;
+  overflow-x: auto;
+  padding: 22px 4% 26px 0;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+/* Hide horizontal scrollbar while keeping scroll & arrow navigation working */
+.row-posters::-webkit-scrollbar {
+  display: none;
+}
+
+/* Individual Movie Card (4:5 poster ratio so faces & titles aren't cropped) */
+.movie-card {
+  position: relative;
+  flex: 0 0 195px;
+  height: 245px;
+  border-radius: 6px;
+  overflow: hidden;
+  cursor: pointer;
+  background-color: var(--bg-card);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: transform 0.3s cubic-bezier(0.33, 1, 0.68, 1), box-shadow 0.3s ease, border-color 0.3s ease, z-index 0s;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.55);
+}
+
+.movie-card:hover {
+  transform: scale(1.08);
+  z-index: 12;
+  border-color: rgba(255, 255, 255, 0.25);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.92);
+}
+
+.poster-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 15%;
+  display: block;
+}
+
+.poster-n-badge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  font-size: 0.95rem;
+  font-weight: 900;
+  color: var(--netflix-red);
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+  z-index: 2;
+  pointer-events: none;
+}
+
+.poster-bottom-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: 22px 10px 8px;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, transparent 100%);
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.movie-card:hover .poster-bottom-label {
+  opacity: 0;
+}
+
+.poster-bottom-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.9);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Row wrapper & scroll arrows */
+.row-wrapper {
+  position: relative;
+}
+
+.row-arrow-btn {
+  position: absolute;
+  top: 22px;
+  bottom: 26px;
+  width: 48px;
+  background: rgba(20, 20, 20, 0.58);
+  backdrop-filter: blur(4px);
+  border: none;
+  color: #ffffff;
+  font-size: 2.2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 15;
+  opacity: 0;
+  transition: opacity 0.2s ease, background-color 0.2s ease;
+}
+
+.row-wrapper:hover .row-arrow-btn {
+  opacity: 1;
+}
+
+.row-arrow-btn:hover {
+  background: rgba(20, 20, 20, 0.9);
+}
+
+.row-arrow-prev {
+  left: 0;
+  border-radius: 0 4px 4px 0;
+}
+
+.row-arrow-next {
+  right: 0;
+  border-radius: 4px 0 0 4px;
+}
+
+/* Poster artwork container with distinct themes */
+.poster-artwork {
+  width: 100%;
+  height: 100%;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.poster-genre-tag {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.78);
+  margin-bottom: 4px;
+}
+
+.poster-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  line-height: 1.15;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.85);
+}
+
+/* Hover Overlay with Match % and Metadata */
+.movie-card-overlay {
+  position: absolute;
+  inset: 0;
+  padding: 12px;
+  background: linear-gradient(
+    to top,
+    rgba(0, 0, 0, 0.95) 0%,
+    rgba(0, 0, 0, 0.65) 55%,
+    rgba(0, 0, 0, 0.2) 100%
+  );
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+}
+
+.movie-card:hover .movie-card-overlay {
+  opacity: 1;
+}
+
+.overlay-title {
+  font-size: 0.95rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.overlay-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.overlay-match {
+  color: #46d369;
+  font-weight: 700;
+}
+
+.overlay-rating {
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  padding: 0 4px;
+  font-size: 0.68rem;
+}
+
+/* Top 10 Card Variant with Large Rank Number */
+.top-ten-item {
+  display: flex;
+  align-items: center;
+  flex: 0 0 auto;
+}
+
+.top-ten-rank {
+  font-size: 7.4rem;
+  font-weight: 900;
+  line-height: 0.92;
+  letter-spacing: -6px;
+  color: var(--bg-dark);
+  -webkit-text-stroke: 2.5px #7a7a7a;
+  margin-right: -14px;
+  user-select: none;
+  z-index: 1;
+}
+
+.top-ten-item .movie-card {
+  flex: 0 0 185px;
+  height: 245px;
+}
+
+/* Netflix Detail / Preview Modal */
+.netflix-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.78);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  z-index: 300;
+}
+
+.netflix-modal-backdrop.open {
+  display: flex;
+}
+
+.netflix-modal {
+  position: relative;
+  width: 100%;
+  max-width: 720px;
+  background: #181818;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+}
+
+.modal-close-btn {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(20, 20, 20, 0.85);
+  color: #ffffff;
+  font-size: 1.25rem;
+  cursor: pointer;
+  z-index: 3;
+}
+
+.modal-hero-wrap {
+  position: relative;
+  height: 340px;
+  background: #000;
+}
+
+.modal-hero-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 20%;
+  display: block;
+}
+
+.modal-hero-fade {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #181818 0%, transparent 65%);
+}
+
+.modal-hero-title-wrap {
+  position: absolute;
+  left: 28px;
+  bottom: 22px;
+  right: 28px;
+}
+
+.modal-title {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.modal-body {
+  padding: 18px 28px 28px;
+}
+
+.modal-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 0.9rem;
+  margin-bottom: 12px;
+}
+
+.modal-desc {
+  color: #d2d2d2;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+/* Poster Color Themes (pure CSS so cards look rich offline) */
+.theme-crimson {
+  background: linear-gradient(135deg, #4a080d 0%, #8f141e 50%, #1c0507 100%);
+}
+.theme-ocean {
+  background: linear-gradient(135deg, #0b2239 0%, #164863 55%, #07131f 100%);
+}
+.theme-emerald {
+  background: linear-gradient(135deg, #0a2e22 0%, #175942 55%, #071913 100%);
+}
+.theme-violet {
+  background: linear-gradient(135deg, #241038 0%, #4b1d70 55%, #12071c 100%);
+}
+.theme-amber {
+  background: linear-gradient(135deg, #3d2207 0%, #7d4811 55%, #1c0f03 100%);
+}
+.theme-slate {
+  background: linear-gradient(135deg, #1b222c 0%, #374659 55%, #0f1318 100%);
+}
+
+/* ==========================================================================
+   BROWSE PAGE FOOTER
+   ========================================================================== */
+
+#browse-footer {
+  max-width: 980px;
+  margin: 40px auto 0;
+  padding: 24px 4% 48px;
+}
+
+.social-links-row {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 16px;
+}
+
+.social-link {
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  opacity: 0.85;
+  transition: opacity 0.2s ease;
+}
+
+.social-link:hover {
+  opacity: 1;
+  text-decoration: underline;
+}
+
+.service-code-button {
+  margin-top: 24px;
+  padding: 6px 10px;
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px solid var(--text-muted);
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.service-code-button:hover {
+  color: var(--text-primary);
+  border-color: var(--text-primary);
+}
+
+.copyright-text {
+  margin-top: 18px;
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   MY LIST PAGE GRID
+   ========================================================================== */
+
+.my-list-main {
+  padding: 112px 4% 72px;
+  min-height: 78vh;
+}
+
+.my-list-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.my-list-heading {
+  font-size: 2.25rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+}
+
+.my-list-subtitle {
+  margin-top: 6px;
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+}
+
+.my-list-count {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #e5e5e5;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  padding: 5px 12px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.my-list-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 28px 16px;
+}
+
+.my-list-grid .movie-card {
+  width: 100%;
+  height: 295px;
+}
+
+/* ==========================================================================
+   RESPONSIVE ADJUSTMENTS (Tablet & Mobile)
+   ========================================================================== */
+
+@media (max-width: 1024px) {
+  .navbar-left {
+    gap: 20px;
+  }
+
+  .nav-links-list {
+    gap: 14px;
+  }
+
+  .nav-link {
+    font-size: 0.84rem;
+  }
+
+  .movie-card {
+    flex: 0 0 180px;
+    height: 260px;
+  }
+
+  .top-ten-item .movie-card {
+    flex: 0 0 165px;
+    height: 235px;
+  }
+}
+
+@media (max-width: 768px) {
+  #main-navbar {
+    height: auto;
+    min-height: 60px;
+    padding: 10px 4%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .navbar-left {
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .nav-links-list {
+    display: flex;
+    gap: 12px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav-links-list::-webkit-scrollbar {
+    display: none;
+  }
+
+  .nav-link {
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .navbar-right {
+    position: absolute;
+    top: 12px;
+    right: 4%;
+    gap: 12px;
+  }
+
+  #hero-banner {
+    height: 74vh;
+    min-height: 460px;
+  }
+
+  .hero-description {
+    font-size: 0.95rem;
+  }
+
+  .movie-card {
+    flex: 0 0 150px;
+    height: 215px;
+  }
+
+  .top-ten-rank {
+    font-size: 5rem;
+  }
+
+  .top-ten-item .movie-card {
+    flex: 0 0 148px;
+    height: 208px;
+  }
+
+  .my-list-main {
+    padding-top: 124px;
+  }
+
+  .my-list-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 18px 12px;
+  }
+
+  .my-list-grid .movie-card {
+    height: 215px;
+  }
+}
