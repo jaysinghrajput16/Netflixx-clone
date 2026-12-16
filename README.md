@@ -46,7 +46,6 @@ Open `signup.html` directly in your browser, or serve the folder over HTTP using
 ```bash
 npx serve .
 ```
-
 Then open `http://localhost:3000/signup.html` in your browser.
 
 ## Credits
