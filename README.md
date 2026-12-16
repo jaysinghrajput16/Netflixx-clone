@@ -12,7 +12,7 @@ A responsive, multi-page Netflix streaming platform UI built with pure **HTML**,
 - **`new-popular.html`** — Dedicated New & Popular page featuring *Squid Game* hero banner, *New on Netflix*, and *Top 10 in India Today*.
 - **`my-list.html`** — Personal saved library grid with title counter, live search, and preview modal.
 
-## Features
+## Features:
 
 - **Pure HTML & CSS Design System** (`css/common.css`, `css/signup.css`, `css/login.css`, `css/browse.css`) with zero external UI frameworks.
 - **Interactive Preview Modal** — Click any movie/show card or hero button to view its title, match score, age rating, duration, and description.
