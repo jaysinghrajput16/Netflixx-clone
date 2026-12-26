@@ -739,6 +739,66 @@
   display: none;
 }
 
+.modal-player-controls {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  z-index: 4;
+  display: none;
+  align-items: center;
+  gap: 8px;
+}
+
+.modal-hero-wrap.playing .modal-player-controls {
+  display: flex;
+}
+
+.player-quality-select {
+  height: 34px;
+  padding: 0 10px;
+  background: rgba(18, 18, 18, 0.86);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  outline: none;
+  backdrop-filter: blur(6px);
+}
+
+.player-quality-select option {
+  background: #141414;
+  color: #ffffff;
+}
+
+.player-fullscreen-btn {
+  width: 34px;
+  height: 34px;
+  background: rgba(18, 18, 18, 0.86);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 4px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  backdrop-filter: blur(6px);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.player-fullscreen-btn:hover,
+.player-quality-select:hover {
+  background: rgba(35, 35, 35, 0.95);
+  border-color: #ffffff;
+}
+
+.modal-hero-wrap:fullscreen {
+  width: 100vw;
+  height: 100vh;
+  background: #000000;
+}
+
 .modal-hero-fade {
   position: absolute;
   inset: 0;

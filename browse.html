@@ -627,6 +627,22 @@
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowfullscreen
           ></iframe>
+          <div class="modal-player-controls">
+            <select id="player-quality-select" class="player-quality-select" aria-label="Video Quality" onchange="changeTrailerQuality(this.value)">
+              <option value="auto" selected>Auto</option>
+              <option value="hd1080">1080p HD</option>
+              <option value="hd720">720p</option>
+              <option value="large">480p</option>
+            </select>
+            <button type="button" class="player-fullscreen-btn" aria-label="Toggle Fullscreen" onclick="toggleTrailerFullscreen()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </button>
+          </div>
           <div class="modal-hero-fade"></div>
           <div class="modal-hero-title-wrap">
             <h2 id="modal-title" class="modal-title">Shadow Protocol</h2>
@@ -766,14 +782,33 @@
       function playModalTrailer() {
         const trailerUrl = TRAILERS[currentModalTitle];
         if (trailerUrl) {
-          modalTrailerFrame.src = trailerUrl;
+          const qualitySelect = document.getElementById("player-quality-select");
+          const q = qualitySelect ? qualitySelect.value : "auto";
+          modalTrailerFrame.src = q === "auto" ? trailerUrl : trailerUrl + "&vq=" + q;
           modalHeroWrap.classList.add("playing");
         } else {
           closeModal();
         }
       }
 
+      function changeTrailerQuality(quality) {
+        const trailerUrl = TRAILERS[currentModalTitle];
+        if (!trailerUrl || !modalHeroWrap.classList.contains("playing")) return;
+        modalTrailerFrame.src = quality === "auto" ? trailerUrl : trailerUrl + "&vq=" + quality;
+      }
+
+      function toggleTrailerFullscreen() {
+        if (!document.fullscreenElement) {
+          if (modalHeroWrap.requestFullscreen) modalHeroWrap.requestFullscreen();
+        } else {
+          if (document.exitFullscreen) document.exitFullscreen();
+        }
+      }
+
       function closeModal() {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen();
+        }
         modalHeroWrap.classList.remove("playing");
         modalTrailerFrame.src = "";
         modalBackdrop.classList.remove("open");
