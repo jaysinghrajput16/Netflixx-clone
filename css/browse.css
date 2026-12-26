@@ -722,10 +722,26 @@
   background: #000000;
 }
 
-.modal-hero-wrap.playing {
+.modal-hero-wrap.playing,
+.modal-hero-wrap.playing-video {
   aspect-ratio: 16 / 9;
   height: auto;
   overflow: hidden;
+}
+
+.modal-trailer-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: none;
+  z-index: 2;
+  background: #000000;
+}
+
+.modal-hero-wrap.playing-video .modal-trailer-video {
+  display: block;
 }
 
 .modal-hero-wrap.playing .modal-trailer-frame {
@@ -735,7 +751,9 @@
 }
 
 .modal-hero-wrap.playing .modal-hero-fade,
-.modal-hero-wrap.playing .modal-hero-title-wrap {
+.modal-hero-wrap.playing .modal-hero-title-wrap,
+.modal-hero-wrap.playing-video .modal-hero-fade,
+.modal-hero-wrap.playing-video .modal-hero-title-wrap {
   display: none;
 }
 

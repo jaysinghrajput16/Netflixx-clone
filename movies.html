@@ -364,6 +364,7 @@
         <button type="button" class="modal-close-btn" aria-label="Close" onclick="closeModal()">&times;</button>
         <div class="modal-hero-wrap" id="modal-hero-wrap">
           <img id="modal-hero-img" src="images/trending-2.jpg" alt="" class="modal-hero-img" />
+          <video id="modal-trailer-video" class="modal-trailer-video" controls playsinline></video>
           <iframe
             id="modal-trailer-frame"
             class="modal-trailer-frame"
@@ -494,17 +495,21 @@
       }
 
       const TRAILERS = {
-        "The Godfather": "https://www.youtube.com/embed/rqGJyUB1Q3s?autoplay=1&controls=0&modestbranding=1&iv_load_policy=3&rel=0&playsinline=1&loop=1&playlist=rqGJyUB1Q3s",
+        "The Godfather": "videos/godfather-trailer.mp4",
         "Goodfellas": "https://www.youtube.com/embed/2ilzidi_J8Q?autoplay=1&controls=0&modestbranding=1&iv_load_policy=3&rel=0&playsinline=1&loop=1&playlist=2ilzidi_J8Q"
       };
       let currentModalTitle = "";
       const modalBackdrop = document.getElementById("netflix-modal-backdrop");
       const modalHeroWrap = document.getElementById("modal-hero-wrap");
+      const modalTrailerVideo = document.getElementById("modal-trailer-video");
       const modalTrailerFrame = document.getElementById("modal-trailer-frame");
 
       function openModal(title, imgSrc, match, rating, duration, desc) {
         currentModalTitle = title;
-        modalHeroWrap.classList.remove("playing");
+        modalHeroWrap.classList.remove("playing", "playing-video");
+        modalTrailerVideo.pause();
+        modalTrailerVideo.removeAttribute("src");
+        modalTrailerVideo.load();
         modalTrailerFrame.src = "";
         document.getElementById("modal-title").textContent = title;
         document.getElementById("modal-hero-img").src = imgSrc;
@@ -518,19 +523,25 @@
 
       function playModalTrailer() {
         const trailerUrl = TRAILERS[currentModalTitle];
-        if (trailerUrl) {
+        if (!trailerUrl) {
+          closeModal();
+          return;
+        }
+        if (trailerUrl.endsWith(".mp4")) {
+          modalTrailerVideo.src = trailerUrl;
+          modalHeroWrap.classList.add("playing-video");
+          modalTrailerVideo.play();
+        } else {
           const qualitySelect = document.getElementById("player-quality-select");
           const q = qualitySelect ? qualitySelect.value : "auto";
           modalTrailerFrame.src = q === "auto" ? trailerUrl : trailerUrl + "&vq=" + q;
           modalHeroWrap.classList.add("playing");
-        } else {
-          closeModal();
         }
       }
 
       function changeTrailerQuality(quality) {
         const trailerUrl = TRAILERS[currentModalTitle];
-        if (!trailerUrl || !modalHeroWrap.classList.contains("playing")) return;
+        if (!trailerUrl || trailerUrl.endsWith(".mp4") || !modalHeroWrap.classList.contains("playing")) return;
         modalTrailerFrame.src = quality === "auto" ? trailerUrl : trailerUrl + "&vq=" + quality;
       }
 
@@ -546,7 +557,10 @@
         if (document.fullscreenElement && document.exitFullscreen) {
           document.exitFullscreen();
         }
-        modalHeroWrap.classList.remove("playing");
+        modalHeroWrap.classList.remove("playing", "playing-video");
+        modalTrailerVideo.pause();
+        modalTrailerVideo.removeAttribute("src");
+        modalTrailerVideo.load();
         modalTrailerFrame.src = "";
         modalBackdrop.classList.remove("open");
       }
