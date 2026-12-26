@@ -13,6 +13,20 @@
     <!-- ========== TOP NAVIGATION BAR ========== -->
     <header id="main-navbar" class="scrolled">
       <div class="navbar-left">
+        <button
+          type="button"
+          class="mobile-menu-btn"
+          id="mobile-menu-btn"
+          aria-label="Toggle navigation menu"
+          aria-expanded="false"
+        >
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+
         <a href="browse.html" class="brand-logo" aria-label="Netflix Home">
           <img src="images/netflix-logo.png" alt="NETFLIX" class="brand-logo-img" />
         </a>
@@ -52,10 +66,10 @@
 
           <div class="profile-menu" role="menu">
             <a href="browse.html" class="profile-menu-item">Manage Profiles</a>
-            <a href="index.html" class="profile-menu-item">Account</a>
+            <a href="signin.html" class="profile-menu-item">Account</a>
             <a href="#browse-footer" class="profile-menu-item">Help Centre</a>
             <div class="profile-menu-divider"></div>
-            <a href="index.html" class="profile-menu-item">Sign out of Netflix</a>
+            <a href="signin.html" class="profile-menu-item">Sign out of Netflix</a>
           </div>
         </div>
       </div>
@@ -68,10 +82,28 @@
           <h1 class="my-list-heading">My List</h1>
           <p class="my-list-subtitle">Your saved films and series, ready to stream anytime.</p>
         </div>
-        <span class="my-list-count">17 Titles</span>
+        <span class="my-list-count">19 Titles</span>
       </div>
 
       <div class="my-list-grid">
+        <article class="movie-card" data-title="The Godfather" onclick="openModal('The Godfather', 'images/poster-the-godfather.jpg', '99% Match', 'A 18+', '2h 55m', 'The aging patriarch of an organized crime dynasty transfers control of his clandestine empire to his reluctant youngest son.')">
+          <img src="images/poster-the-godfather.jpg" alt="The Godfather" class="poster-img" loading="lazy" />
+          <div class="poster-bottom-label"><p class="poster-bottom-title">The Godfather</p></div>
+          <div class="movie-card-overlay">
+            <h3 class="overlay-title">The Godfather</h3>
+            <div class="overlay-meta"><span class="overlay-match">99% Match</span><span class="overlay-rating">18+</span><span>2h 55m</span></div>
+          </div>
+        </article>
+
+        <article class="movie-card" data-title="Goodfellas" onclick="openModal('Goodfellas', 'images/poster-goodfellas.jpg', '98% Match', 'A 18+', '2h 26m', 'The story of Henry Hill and his life in the mob, covering his relationship with his wife Karen Hill and his mob partners Jimmy Conway and Tommy DeVito.')">
+          <img src="images/poster-goodfellas.jpg" alt="Goodfellas" class="poster-img" loading="lazy" />
+          <div class="poster-bottom-label"><p class="poster-bottom-title">Goodfellas</p></div>
+          <div class="movie-card-overlay">
+            <h3 class="overlay-title">Goodfellas</h3>
+            <div class="overlay-meta"><span class="overlay-match">98% Match</span><span class="overlay-rating">18+</span><span>2h 26m</span></div>
+          </div>
+        </article>
+
         <article class="movie-card" data-title="Stranger Things" onclick="openModal('Stranger Things', 'images/poster-stranger-things.jpg', '99% Match', 'U/A 16+', '5 Seasons', 'When a young boy vanishes, a small town uncovers a mystery involving secret experiments and supernatural forces.')">
           <img src="images/poster-stranger-things.jpg" alt="Stranger Things" class="poster-img" loading="lazy" />
           <span class="poster-n-badge">N</span>
@@ -245,12 +277,36 @@
     <div id="netflix-modal-backdrop" class="netflix-modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
       <div class="netflix-modal">
         <button type="button" class="modal-close-btn" aria-label="Close" onclick="closeModal()">&times;</button>
-        <div class="modal-hero-wrap">
+        <div class="modal-hero-wrap" id="modal-hero-wrap">
           <img id="modal-hero-img" src="images/trending-1.jpg" alt="" class="modal-hero-img" />
+          <video id="modal-trailer-video" class="modal-trailer-video" controls playsinline></video>
+          <iframe
+            id="modal-trailer-frame"
+            class="modal-trailer-frame"
+            title="Movie Trailer"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen
+          ></iframe>
+          <div class="modal-player-controls">
+            <select id="player-quality-select" class="player-quality-select" aria-label="Video Quality" onchange="changeTrailerQuality(this.value)">
+              <option value="auto" selected>Auto</option>
+              <option value="hd1080">1080p HD</option>
+              <option value="hd720">720p</option>
+              <option value="large">480p</option>
+            </select>
+            <button type="button" class="player-fullscreen-btn" aria-label="Toggle Fullscreen" onclick="toggleTrailerFullscreen()">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <polyline points="9 21 3 21 3 15"></polyline>
+                <line x1="21" y1="3" x2="14" y2="10"></line>
+                <line x1="3" y1="21" x2="10" y2="14"></line>
+              </svg>
+            </button>
+          </div>
           <div class="modal-hero-fade"></div>
           <div class="modal-hero-title-wrap">
             <h2 id="modal-title" class="modal-title">Scene</h2>
-            <button type="button" class="play-button" onclick="closeModal()">
+            <button type="button" class="play-button" onclick="playModalTrailer()">
               <span aria-hidden="true">&#9654;</span>
               <span>Play Now</span>
             </button>
@@ -296,6 +352,23 @@
     </footer>
 
     <script>
+      const navbar = document.getElementById("main-navbar");
+      const mobileMenuBtn = document.getElementById("mobile-menu-btn");
+      if (mobileMenuBtn) {
+        mobileMenuBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const isOpen = navbar.classList.toggle("menu-open");
+          mobileMenuBtn.setAttribute("aria-expanded", String(isOpen));
+        });
+      }
+
+      document.addEventListener("click", (e) => {
+        if (navbar.classList.contains("menu-open") && !navbar.contains(e.target)) {
+          navbar.classList.remove("menu-open");
+          if (mobileMenuBtn) mobileMenuBtn.setAttribute("aria-expanded", "false");
+        }
+      });
+
       const searchWrap = document.getElementById("nav-search-wrap");
       const searchBtn = document.getElementById("search-toggle-btn");
       const searchInput = document.getElementById("nav-search-input");
@@ -327,8 +400,23 @@
         });
       }
 
+      const TRAILERS = {
+        "The Godfather": "videos/godfather-trailer.mp4",
+        "Goodfellas": "videos/goodfellas-trailer.mp4"
+      };
+      let currentModalTitle = "";
       const modalBackdrop = document.getElementById("netflix-modal-backdrop");
+      const modalHeroWrap = document.getElementById("modal-hero-wrap");
+      const modalTrailerVideo = document.getElementById("modal-trailer-video");
+      const modalTrailerFrame = document.getElementById("modal-trailer-frame");
+
       function openModal(title, imgSrc, match, rating, duration, desc) {
+        currentModalTitle = title;
+        modalHeroWrap.classList.remove("playing", "playing-video");
+        modalTrailerVideo.pause();
+        modalTrailerVideo.removeAttribute("src");
+        modalTrailerVideo.load();
+        modalTrailerFrame.src = "";
         document.getElementById("modal-title").textContent = title;
         document.getElementById("modal-hero-img").src = imgSrc;
         document.getElementById("modal-hero-img").alt = title;
@@ -339,7 +427,49 @@
         modalBackdrop.classList.add("open");
       }
 
+      function playModalTrailer() {
+        const trailerUrl = TRAILERS[currentModalTitle];
+        if (!trailerUrl) {
+          closeModal();
+          return;
+        }
+        if (trailerUrl.endsWith(".mp4")) {
+          modalTrailerVideo.src = trailerUrl;
+          modalTrailerVideo.muted = false;
+          modalTrailerVideo.volume = 1;
+          modalHeroWrap.classList.add("playing-video");
+          modalTrailerVideo.play();
+        } else {
+          const qualitySelect = document.getElementById("player-quality-select");
+          const q = qualitySelect ? qualitySelect.value : "auto";
+          modalTrailerFrame.src = q === "auto" ? trailerUrl : trailerUrl + "&vq=" + q;
+          modalHeroWrap.classList.add("playing");
+        }
+      }
+
+      function changeTrailerQuality(quality) {
+        const trailerUrl = TRAILERS[currentModalTitle];
+        if (!trailerUrl || trailerUrl.endsWith(".mp4") || !modalHeroWrap.classList.contains("playing")) return;
+        modalTrailerFrame.src = quality === "auto" ? trailerUrl : trailerUrl + "&vq=" + quality;
+      }
+
+      function toggleTrailerFullscreen() {
+        if (!document.fullscreenElement) {
+          if (modalHeroWrap.requestFullscreen) modalHeroWrap.requestFullscreen();
+        } else {
+          if (document.exitFullscreen) document.exitFullscreen();
+        }
+      }
+
       function closeModal() {
+        if (document.fullscreenElement && document.exitFullscreen) {
+          document.exitFullscreen();
+        }
+        modalHeroWrap.classList.remove("playing", "playing-video");
+        modalTrailerVideo.pause();
+        modalTrailerVideo.removeAttribute("src");
+        modalTrailerVideo.load();
+        modalTrailerFrame.src = "";
         modalBackdrop.classList.remove("open");
       }
 
