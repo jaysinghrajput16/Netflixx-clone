@@ -82,7 +82,7 @@
           <h1 class="my-list-heading">My List</h1>
           <p class="my-list-subtitle">Your saved films and series, ready to stream anytime.</p>
         </div>
-        <span class="my-list-count">18 Titles</span>
+        <span class="my-list-count">19 Titles</span>
       </div>
 
       <div class="my-list-grid">
@@ -92,6 +92,15 @@
           <div class="movie-card-overlay">
             <h3 class="overlay-title">The Godfather</h3>
             <div class="overlay-meta"><span class="overlay-match">99% Match</span><span class="overlay-rating">18+</span><span>2h 55m</span></div>
+          </div>
+        </article>
+
+        <article class="movie-card" data-title="Goodfellas" onclick="openModal('Goodfellas', 'images/poster-goodfellas.jpg', '98% Match', 'A 18+', '2h 26m', 'The story of Henry Hill and his life in the mob, covering his relationship with his wife Karen Hill and his mob partners Jimmy Conway and Tommy DeVito.')">
+          <img src="images/poster-goodfellas.jpg" alt="Goodfellas" class="poster-img" loading="lazy" />
+          <div class="poster-bottom-label"><p class="poster-bottom-title">Goodfellas</p></div>
+          <div class="movie-card-overlay">
+            <h3 class="overlay-title">Goodfellas</h3>
+            <div class="overlay-meta"><span class="overlay-match">98% Match</span><span class="overlay-rating">18+</span><span>2h 26m</span></div>
           </div>
         </article>
 
@@ -375,7 +384,8 @@
       }
 
       const TRAILERS = {
-        "The Godfather": "https://www.youtube.com/embed/rqGJyUB1Q3s?autoplay=1&rel=0"
+        "The Godfather": "https://www.youtube.com/embed/rqGJyUB1Q3s?autoplay=1&rel=0",
+        "Goodfellas": "https://www.youtube.com/embed/2ilzidi_J8Q?autoplay=1&rel=0"
       };
       let currentModalTitle = "";
       const modalBackdrop = document.getElementById("netflix-modal-backdrop");
