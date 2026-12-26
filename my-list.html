@@ -435,6 +435,8 @@
         }
         if (trailerUrl.endsWith(".mp4")) {
           modalTrailerVideo.src = trailerUrl;
+          modalTrailerVideo.muted = false;
+          modalTrailerVideo.volume = 1;
           modalHeroWrap.classList.add("playing-video");
           modalTrailerVideo.play();
         } else {
