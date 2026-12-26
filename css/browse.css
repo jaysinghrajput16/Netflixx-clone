@@ -722,8 +722,16 @@
   background: #000000;
 }
 
+.modal-hero-wrap.playing {
+  aspect-ratio: 16 / 9;
+  height: auto;
+  overflow: hidden;
+}
+
 .modal-hero-wrap.playing .modal-trailer-frame {
   display: block;
+  top: -54px;
+  height: calc(100% + 108px);
 }
 
 .modal-hero-wrap.playing .modal-hero-fade,
